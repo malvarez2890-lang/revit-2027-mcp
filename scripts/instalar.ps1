@@ -42,7 +42,8 @@ try {
   Invoke-WebRequest $serverAsset.browser_download_url -OutFile $zipServer -UseBasicParsing
 
   if ($sumsAsset) {
-    $sums = (Invoke-WebRequest $sumsAsset.browser_download_url -UseBasicParsing).Content
+    $sumsRaw = (Invoke-WebRequest $sumsAsset.browser_download_url -UseBasicParsing).Content
+    $sums = if ($sumsRaw -is [byte[]]) { [Text.Encoding]::UTF8.GetString($sumsRaw) } else { [string]$sumsRaw }
     foreach ($z in $zipAddin, $zipServer) {
       $nombre = Split-Path $z -Leaf
       $linea = ($sums -split "`n") | Where-Object { $_ -match [regex]::Escape($nombre) } | Select-Object -First 1
