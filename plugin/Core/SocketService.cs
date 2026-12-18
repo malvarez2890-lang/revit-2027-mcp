@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -84,10 +84,8 @@ namespace revit_mcp_plugin.Core
             //{
             //    _port = configManager.Config.Settings.Port;
             //}
-            // Un puerto por versión de Revit (8000 + año: 2026 -> 8026, 2027 -> 8027), para poder
-            // tener varios Revit abiertos a la vez. Se puede forzar con la variable de entorno REVIT_MCP_PORT.
-            // One port per Revit version (8000 + year), so several Revit versions can run side by side.
-            // Override with the REVIT_MCP_PORT environment variable.
+            // Puerto propio de este MCP para Revit 2027 (8027), distinto del 8080 de otros MCP.
+            // Se puede cambiar con la variable de entorno REVIT_MCP_PORT.
             _port = ResolvePort(currentVersion);
 
             // 加载命令
@@ -102,18 +100,16 @@ namespace revit_mcp_plugin.Core
         /// <summary>Message of the last error that prevented the service from starting.</summary>
         public string LastError { get; private set; }
 
+        /// <summary>Puerto propio para Revit 2027 (distinto del 8080 que usan otros MCP).</summary>
+        public const int DefaultPort = 8027;
+
         internal static int ResolvePort(string revitVersion)
         {
+            // Se puede cambiar con la variable de entorno REVIT_MCP_PORT (1024-65535).
             var fromEnv = Environment.GetEnvironmentVariable("REVIT_MCP_PORT");
             if (int.TryParse(fromEnv, out int forced) && forced >= 1024 && forced <= 65535)
                 return forced;
-
-            // revitVersion looks like "2027" (or "2027.4"): keep the digits of the year.
-            if (!string.IsNullOrEmpty(revitVersion) && revitVersion.Length >= 4 &&
-                int.TryParse(revitVersion.Substring(0, 4), out int year) && year >= 2000 && year <= 2099)
-                return 8000 + (year % 100);
-
-            return 8080;
+            return DefaultPort;
         }
 
         public bool Start()

@@ -1,137 +1,112 @@
-# mcp-servers-for-revit · multiversión (Revit 2020 – 2027)
+# Revit 2027 MCP · puerto propio (8027)
 
-Conecta asistentes de IA (Claude y otros clientes MCP) con Autodesk Revit mediante el
-[Model Context Protocol](https://modelcontextprotocol.io). **Derivación** de
-[mcp-servers-for-revit](https://github.com/mcp-servers-for-revit/mcp-servers-for-revit) (MIT):
-ver [NOTICE.md](NOTICE.md) para el origen y la lista de cambios.
+Conecta Claude (u otro cliente MCP) con **Autodesk Revit 2027** mediante el
+[Model Context Protocol](https://modelcontextprotocol.io). Derivado de
+[mcp-servers-for-revit](https://github.com/mcp-servers-for-revit/mcp-servers-for-revit) (MIT);
+ver [NOTICE.md](NOTICE.md).
 
-*Fork of mcp-servers-for-revit adding **Revit 2027** support and **one port per Revit version**, so
-several Revit versions can be open at the same time. English summary at the end.*
+**Solo para Revit 2027.** Para otras versiones de Revit usa el proyecto original.
 
-## Qué agrega esta versión
+## Por qué existe
 
-- **Soporte para Revit 2027** (compilado contra su API, .NET 10).
-- **Un puerto por versión de Revit**: `8000 + año` → 2025 = **8025**, 2026 = **8026**, 2027 = **8027**.
-  Puedes tener Revit 2026 y 2027 abiertos a la vez, cada uno con su propia conexión.
-- El complemento solo acepta conexiones **desde el mismo PC** (127.0.0.1).
-- Si el puerto está ocupado, Revit lo avisa al activar la conexión.
+El proyecto original no tiene versión para Revit 2027 y todas sus versiones usan el puerto fijo **8080**.
+Esta versión usa el puerto **8027**, de modo que **no se cruza** con otros MCP de Revit (ni con el
+mismo proyecto instalado para Revit 2025/2026) que sigan en el 8080.
+
+- El complemento escucha en `127.0.0.1:8027`, solo en tu propio PC.
+- El servidor MCP **solo** se conecta al puerto 8027; nunca prueba otros puertos, así que no puede
+  hablar por error con el Revit de otro MCP.
+- Si ese puerto estuviera ocupado, Revit lo avisa al activar la conexión.
 
 ## Requisitos
 
-- Revit 2020 – 2027.
-- [Node.js](https://nodejs.org) 18 o superior (para el servidor MCP).
-- Un cliente MCP (Claude Code, Claude Desktop, etc.).
+- Revit 2027
+- [Node.js](https://nodejs.org) 18 o superior
+- Un cliente MCP (Claude Code, Claude Desktop…)
 
 ## Instalación
 
-### 1. Complemento de Revit (uno por cada versión que uses)
+### 1. Complemento de Revit
 
-1. En [Releases](../../releases) descarga `mcp-servers-for-revit-vX.Y.Z-Revit<año>.zip` de **tu** versión.
+1. En [Releases](../../releases) descarga `revit-2027-mcp-addin-vX.Y.Z.zip`.
 2. Clic derecho al zip → *Propiedades* → marca **Desbloquear** → *Aceptar* (si no, Revit puede no cargarlo).
-3. Descomprime el contenido en `%AppData%\Autodesk\Revit\Addins\<año>\`. Debe quedar:
+3. Descomprime en `%AppData%\Autodesk\Revit\Addins\2027\`. Debe quedar:
    ```
    Addins\2027\
    ├── mcp-servers-for-revit.addin
    └── revit_mcp_plugin\
    ```
-4. Abre Revit y, si pregunta, elige **Cargar siempre**.
-5. En la pestaña **mcp-servers-for-revit** pulsa el botón de conexión. Debe decir
-   `Open Server (port 8027)` (el puerto depende de la versión). Hay que hacerlo cada vez que abras Revit.
+4. Abre Revit 2027 (si pregunta, elige **Cargar siempre**).
+5. En la pestaña **mcp-servers-for-revit** pulsa el botón de conexión: debe decir
+   `Open Server (port 8027)`. Hay que hacerlo cada vez que abras Revit.
 
 ### 2. Servidor MCP
 
-1. En [Releases](../../releases) descarga `mcp-server-for-revit-multiversion-vX.Y.Z-server.zip` y
-   descomprímelo, por ejemplo en `C:\Herramientas\revit-mcp\`.
-2. En esa carpeta `server`, instala las dependencias una vez:
+1. Descarga `revit-2027-mcp-server-vX.Y.Z.zip` y descomprímelo, por ejemplo en `C:\Herramientas\revit-2027-mcp\`.
+2. Instala las dependencias una vez:
    ```powershell
-   cd C:\Herramientas\revit-mcp\server
+   cd C:\Herramientas\revit-2027-mcp\server
    npm install --omit=dev
    ```
-3. Regístralo en tu cliente. **Un servidor por versión de Revit** que quieras usar:
+3. Regístralo en tu cliente:
 
    **Claude Code**
    ```powershell
-   claude mcp add revit-2026 -- node C:\Herramientas\revit-mcp\server\build\index.js --revit-version 2026
-   claude mcp add revit-2027 -- node C:\Herramientas\revit-mcp\server\build\index.js --revit-version 2027
+   claude mcp add revit-2027 -- node C:\Herramientas\revit-2027-mcp\server\build\index.js
    ```
 
    **Claude Desktop** (`claude_desktop_config.json`)
    ```json
    {
      "mcpServers": {
-       "revit-2026": {
-         "command": "node",
-         "args": ["C:\\Herramientas\\revit-mcp\\server\\build\\index.js", "--revit-version", "2026"]
-       },
        "revit-2027": {
          "command": "node",
-         "args": ["C:\\Herramientas\\revit-mcp\\server\\build\\index.js", "--revit-version", "2027"]
+         "args": ["C:\\Herramientas\\revit-2027-mcp\\server\\build\\index.js"]
        }
      }
    }
    ```
    Reinicia el cliente después de cambiar la configuración.
 
-> Si solo usas **una** versión de Revit puedes omitir `--revit-version`: el servidor prueba
-> los puertos de todas las versiones y se conecta al que esté activo. Con varias abiertas a la vez,
-> indica siempre la versión.
+### Cambiar el puerto (opcional)
 
-### Opciones del servidor
+Si el 8027 lo usa otro programa, define la variable de entorno `REVIT_MCP_PORT` (1024–65535) **antes de abrir
+Revit** y usa el mismo valor en el servidor: `--port 9000` o la misma variable `REVIT_MCP_PORT`.
 
-| Opción | Variable de entorno | Efecto |
-|---|---|---|
-| `--revit-version 2027` | `REVIT_VERSION` | Usa el puerto de esa versión (8000 + año). |
-| `--port 9000` | `REVIT_MCP_PORT` | Puerto exacto (debe coincidir con el del complemento). |
+### Probar la conexión
 
-Para forzar el puerto del complemento, define la variable de entorno `REVIT_MCP_PORT` (1024–65535)
-antes de abrir Revit.
+```powershell
+node scripts\probar_conexion.js        # prueba el puerto 8027
+node scripts\probar_conexion.js 9000   # o uno concreto
+```
 
-## Herramientas disponibles
+## Herramientas
 
 Las mismas del proyecto original: lectura del modelo, creación de elementos (muros, puertas, pisos,
 habitaciones, niveles, ejes…), cotas, etiquetas, colores, cuantificación y `send_code_to_revit`
-(ejecuta código C# dentro de Revit). Ver la tabla completa en el
+(ejecuta código C# dentro de Revit). Lista completa en el
 [README original](https://github.com/mcp-servers-for-revit/mcp-servers-for-revit#supported-tools).
 
-> ⚠️ `send_code_to_revit` puede modificar y borrar elementos del modelo. **Guarda copia de tus
-> proyectos** y revisa lo que se hace antes de guardar. Las herramientas fuera de `send_code_to_revit`
-> no están todas probadas en Revit 2027.
+> ⚠️ `send_code_to_revit` puede modificar y borrar elementos. **Guarda copia de tus proyectos.**
+> No todas las herramientas están probadas en Revit 2027.
 
 ## Solución de problemas
 
 | Síntoma | Causa probable |
 |---|---|
-| `connect to revit client failed` | La conexión no está activada en Revit, o el servidor apunta a otra versión (revisa `--revit-version`). |
-| `Could not open the server on port …` | Otro programa o Revit ya usa ese puerto. Cierra el otro o cambia `REVIT_MCP_PORT`. |
-| No aparece la pestaña en Revit | El zip no se desbloqueó, o la carpeta no es la de tu versión. |
-| `npm install` falla con error de certificado | Una red corporativa intercepta HTTPS. Pide a TI el certificado raíz y úsalo con `NODE_EXTRA_CA_CERTS`; no desactives la verificación. |
+| `connect to revit client failed (port 8027)` | La conexión no está activada en Revit 2027. |
+| `Could not open the server on port …` | Otro programa ya usa ese puerto; cambia `REVIT_MCP_PORT`. |
+| No aparece la pestaña en Revit | El zip no se desbloqueó, o la carpeta no es `Addins\2027`. |
+| `npm install` falla por certificado | Una red corporativa intercepta HTTPS; pide a TI el certificado raíz y úsalo con `NODE_EXTRA_CA_CERTS`. No desactives la verificación. |
 
 ## Desarrollo
 
 ```powershell
-# Servidor
 cd server; npm install; npm run build
-
-# Complemento + conjunto de comandos (Release R27 = Revit 2027, requiere .NET 10 SDK)
-dotnet build mcp-servers-for-revit.sln -c "Release R27"
+dotnet build mcp-servers-for-revit.sln -c "Release R27"   # requiere .NET 10 SDK
 ```
-El resultado queda en `plugin/bin/AddIn <año> Release R<yy>/`.
-Configuraciones: R20–R24 (.NET Framework 4.8), R25–R26 (.NET 8), R27 (.NET 10).
-
-Para publicar una versión: `./scripts/release.ps1 -Version X.Y.Z` y `git push origin main --tags`
-(el flujo de GitHub Actions compila todas las versiones y adjunta los zip).
+Para publicar: `git tag vX.Y.Z; git push origin main --tags` (GitHub Actions compila y adjunta los zip).
 
 ## Licencia
 
 [MIT](LICENSE). Derivado de mcp-servers-for-revit (ver [NOTICE.md](NOTICE.md)).
-
----
-
-## English summary
-
-Fork of *mcp-servers-for-revit* with **Revit 2027** support and **one TCP port per Revit version**
-(`8000 + year`), so you can run several Revit versions side by side. Install the add-in zip for your
-Revit version into `%AppData%\Autodesk\Revit\Addins\<year>\`, unblock the zip first, then install the
-server zip, run `npm install --omit=dev` and register one MCP server per Revit version with
-`--revit-version <year>`. The add-in listens on `127.0.0.1` only. Override ports with `--port` /
-`REVIT_MCP_PORT`. See [NOTICE.md](NOTICE.md) for attribution and the full change list.

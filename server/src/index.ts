@@ -2,11 +2,11 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { registerTools } from "./tools/register.js";
-import { getRevitPorts } from "./utils/RevitPort.js";
+import { getRevitPort } from "./utils/RevitPort.js";
 
 // 创建服务器实例
 const server = new McpServer({
-  name: "mcp-server-for-revit-multiversion",
+  name: "mcp-server-for-revit-2027",
   version: "1.0.0",
 });
 
@@ -18,9 +18,7 @@ async function main() {
   // 连接到传输层
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error(
-    `Revit MCP Server start success (Revit port${getRevitPorts().length === 1 ? "" : "s"}: ${getRevitPorts().join(", ")})`
-  );
+  console.error(`Revit 2027 MCP Server start success (port ${getRevitPort()})`);
 }
 
 main().catch((error) => {

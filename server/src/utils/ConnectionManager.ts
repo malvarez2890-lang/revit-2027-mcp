@@ -1,5 +1,5 @@
 import { RevitClientConnection } from "./SocketClient.js";
-import { getRevitPorts, isPortConfigured } from "./RevitPort.js";
+import { getRevitPort } from "./RevitPort.js";
 
 // Mutex to serialize all Revit connections - prevents race conditions
 // when multiple requests are made in parallel
@@ -64,14 +64,10 @@ function tryConnect(port: number): Promise<RevitClientConnection | null> {
 }
 
 async function connectToRevit(): Promise<RevitClientConnection> {
-  const ports = getRevitPorts();
-  for (const port of ports) {
-    const client = await tryConnect(port);
-    if (client) return client;
-  }
+  const port = getRevitPort();
+  const client = await tryConnect(port);
+  if (client) return client;
   throw new Error(
-    isPortConfigured()
-      ? `connect to revit client failed (port ${ports[0]}). Is the MCP connection active in that Revit?`
-      : "connect to revit client failed. Activate the MCP connection in Revit (or set --revit-version / REVIT_VERSION)."
+    `connect to revit client failed (port ${port}). Activate the MCP connection in Revit 2027 (button in the "mcp-servers-for-revit" tab).`
   );
 }

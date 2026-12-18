@@ -1,11 +1,11 @@
 {
-    "name":  "mcp-server-for-revit-multiversion",
+    "name":  "mcp-server-for-revit-2027",
     "version":  "1.1.0",
     "description":  "MCP server for interacting with Autodesk Revit through AI assistants like Claude",
     "main":  "index.js",
     "type":  "module",
     "bin":  {
-                "mcp-server-for-revit-multiversion":  "./build/index.js"
+                "mcp-server-for-revit-2027":  "./build/index.js"
             },
     "scripts":  {
                     "clean":  "rimraf build",

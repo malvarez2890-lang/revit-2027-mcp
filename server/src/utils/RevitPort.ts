@@ -1,19 +1,9 @@
-/**
- * Puerto(s) en los que buscar el complemento de Revit.
- *
- * El complemento abre un puerto por versión de Revit: 8000 + año (2026 -> 8026, 2027 -> 8027),
- * de modo que se pueden tener varias versiones abiertas a la vez. Cada servidor MCP se
- * configura para una versión:
- *
- *   --revit-version 2027        o   REVIT_VERSION=2027
- *   --port 9000                 o   REVIT_MCP_PORT=9000   (puerto exacto)
- *
- * Sin ninguna de las dos se prueban, en orden, el puerto antiguo 8080 y los de las
- * versiones 2020-2039. Con un solo Revit abierto funciona sin configurar nada; con
- * varios, hay que indicar la versión.
+﻿/**
+ * Puerto del complemento de Revit 2027: 8027 por defecto.
+ * Solo se conecta a ese puerto (nunca prueba otros, para no hablar con el MCP de otro Revit).
+ * Cambiar con --port 9000 o la variable de entorno REVIT_MCP_PORT (debe coincidir con la del complemento).
  */
-
-const LEGACY_PORT = 8080;
+export const DEFAULT_REVIT_PORT = 8027;
 
 function readOption(name: string): string | undefined {
   const args = process.argv.slice(2);
@@ -24,30 +14,7 @@ function readOption(name: string): string | undefined {
   return undefined;
 }
 
-function toPort(value: string | undefined): number | undefined {
-  const port = Number(value);
-  return Number.isInteger(port) && port >= 1024 && port <= 65535 ? port : undefined;
-}
-
-function toVersionPort(value: string | undefined): number | undefined {
-  const year = Number(value?.substring(0, 4));
-  return Number.isInteger(year) && year >= 2000 && year <= 2099 ? 8000 + (year % 100) : undefined;
-}
-
-/** Ordered list of ports to try. */
-export function getRevitPorts(): number[] {
-  const exact = toPort(readOption("port") ?? process.env.REVIT_MCP_PORT);
-  if (exact !== undefined) return [exact];
-
-  const byVersion = toVersionPort(readOption("revit-version") ?? process.env.REVIT_VERSION);
-  if (byVersion !== undefined) return [byVersion];
-
-  const ports = [LEGACY_PORT];
-  for (let year = 2020; year <= 2039; year++) ports.push(8000 + (year % 100));
-  return ports;
-}
-
-/** True when the port was chosen explicitly (so a failure should say which one). */
-export function isPortConfigured(): boolean {
-  return getRevitPorts().length === 1;
+export function getRevitPort(): number {
+  const port = Number(readOption("port") ?? process.env.REVIT_MCP_PORT);
+  return Number.isInteger(port) && port >= 1024 && port <= 65535 ? port : DEFAULT_REVIT_PORT;
 }

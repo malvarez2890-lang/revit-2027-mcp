@@ -17,17 +17,13 @@ Este fork **no está afiliado ni respaldado** por ellos. / This fork is **not af
 
 ## Cambios respecto al original / Changes from the original
 
-1. **Revit 2027**: nueva configuración de compilación `R27` (.NET 10) contra la API de Revit 2027.
-   Se reemplaza `Curve.Intersect(..., out IntersectionResultArray)`, que Revit 2027 eliminó.
-2. **Un puerto por versión de Revit** (`8000 + año`: 2025 → 8025, 2026 → 8026, 2027 → 8027) en lugar del
-   puerto fijo 8080, para poder tener varios Revit abiertos a la vez. Se puede forzar con `REVIT_MCP_PORT`.
-   *One port per Revit version instead of the fixed port 8080.*
-3. **El servidor MCP elige a qué Revit hablar** con `--revit-version 2027` (o `REVIT_VERSION`), `--port` o
-   `REVIT_MCP_PORT`. Sin configuración prueba 8080 y los puertos de todas las versiones.
-4. **El complemento escucha solo en `127.0.0.1`** (antes en todas las interfaces de red), porque el servicio
-   permite ejecutar código en Revit.
-5. **Mensaje de error claro** si el puerto está ocupado al activar la conexión (antes fallaba en silencio).
-6. **`send_code_to_revit`**: se evitan referencias duplicadas de ensamblados al compilar el código recibido
-   (fallaba en Revit 2027 con `Autodesk.Http.JsonApi` / `Autodesk.Http.DevPortal` cargados dos veces).
-7. El paquete del servidor se llama `mcp-server-for-revit-multiversion` para no chocar con el original.
-8. Se elimina plugin/revit-mcp.addin: era un duplicado de mcp-servers-for-revit.addin con el mismo ClientId.
+1. **Revit 2027**: configuración de compilación `R27` (.NET 10) contra su API. Se reemplaza
+   `Curve.Intersect(..., out IntersectionResultArray)`, que Revit 2027 eliminó.
+2. **Puerto propio 8027** en vez del 8080 fijo, para no cruzarse con otros MCP de Revit
+   (configurable con `REVIT_MCP_PORT`). El servidor solo se conecta a ese puerto.
+3. **El complemento escucha solo en `127.0.0.1`** (antes en todas las interfaces), porque permite ejecutar código en Revit.
+4. **Mensaje de error claro** si el puerto está ocupado al activar la conexión.
+5. **`send_code_to_revit`**: evita referencias duplicadas de ensamblados al compilar (fallaba en Revit 2027).
+6. Se elimina `plugin/revit-mcp.addin` (duplicado con el mismo ClientId).
+7. El flujo de publicación solo compila Revit 2027 y no publica en npm. El paquete se llama
+   `mcp-server-for-revit-2027` para no chocar con el original.
