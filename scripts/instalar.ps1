@@ -89,14 +89,18 @@ try {
   Paso 'Registrando en Claude'
   $registrado = $false
   if (-not $SinRegistrar -and (Get-Command claude -ErrorAction SilentlyContinue)) {
-    try {
-      & claude mcp remove revit-2027 --scope user 2>$null | Out-Null
-      & claude mcp add --scope user revit-2027 -- $node $js
-      $registrado = ($LASTEXITCODE -eq 0)
-    } catch { $registrado = $false }
+    # En PowerShell 5.1, un comando nativo que escribe en stderr se convierte en error si
+    # $ErrorActionPreference = 'Stop'; por eso aquí se usa 'Continue' y se mira el código de salida.
+    $ErrorActionPreference = 'Continue'
+    & claude mcp remove revit-2027 --scope user *> $null
+    & claude mcp add --scope user revit-2027 -- $node $js
+    $registrado = ($LASTEXITCODE -eq 0)
+    $ErrorActionPreference = 'Stop'
   }
   if ($registrado) { Write-Host 'Registrado en Claude Code como "revit-2027".' -ForegroundColor Green }
-  else { Write-Host 'No se registró automáticamente en Claude Code (no está instalado o se omitió).' -ForegroundColor Yellow }
+  elseif ($SinRegistrar) { Write-Host 'Registro en Claude Code omitido (-SinRegistrar).' -ForegroundColor Yellow }
+  elseif (-not (Get-Command claude -ErrorAction SilentlyContinue)) { Write-Host 'Claude Code no está instalado o no está en el PATH; usa la configuración de Claude Desktop de abajo.' -ForegroundColor Yellow }
+  else { Write-Host 'No se pudo registrar en Claude Code. Ejecuta a mano: claude mcp add --scope user revit-2027 -- "<node.exe>" "<index.js>" (rutas abajo).' -ForegroundColor Yellow }
 
   Write-Host "`nPara Claude Desktop, agrega esto a claude_desktop_config.json (Configuración > Desarrollador > Editar configuración):" -ForegroundColor Cyan
   @{ mcpServers = @{ 'revit-2027' = @{ command = $node; args = @($js) } } } | ConvertTo-Json -Depth 5 | Write-Host
