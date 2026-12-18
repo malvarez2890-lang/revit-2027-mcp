@@ -30,3 +30,4 @@ Este fork **no está afiliado ni respaldado** por ellos. / This fork is **not af
 6. **`send_code_to_revit`**: se evitan referencias duplicadas de ensamblados al compilar el código recibido
    (fallaba en Revit 2027 con `Autodesk.Http.JsonApi` / `Autodesk.Http.DevPortal` cargados dos veces).
 7. El paquete del servidor se llama `mcp-server-for-revit-multiversion` para no chocar con el original.
+8. Se elimina plugin/revit-mcp.addin: era un duplicado de mcp-servers-for-revit.addin con el mismo ClientId.
