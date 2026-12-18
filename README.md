@@ -9,15 +9,13 @@ ver [NOTICE.md](NOTICE.md).
 
 ## Por qué existe
 
-El proyecto original no tiene versión para Revit 2027 y todas sus versiones usan el puerto fijo **8080**.
-Esta versión usa el puerto **8027**, de modo que **no se cruza** con otros MCP de Revit (ni con el
-mismo proyecto instalado para Revit 2025/2026) que sigan en el 8080.
+El proyecto original no tiene versión para Revit 2027. Esta versión agrega ese soporte y usa un puerto
+propio (**8027**) en lugar del 8080 habitual, para poder convivir con otros MCP de Revit en el mismo PC
+sin que se pisen entre sí.
 
 - El complemento escucha en `127.0.0.1:8027`, solo en tu propio PC.
-- El servidor MCP **solo** se conecta al puerto 8027; nunca prueba otros puertos, así que no puede
-  hablar por error con el Revit de otro MCP.
+- El servidor MCP **solo** se conecta al puerto 8027; nunca prueba otros puertos.
 - Si ese puerto estuviera ocupado, Revit lo avisa al activar la conexión.
-
 ## Requisitos
 
 - Revit 2027
