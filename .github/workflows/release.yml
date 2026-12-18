@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
@@ -47,12 +47,25 @@ jobs:
           Copy-Item LICENSE, NOTICE.md $addin
           Compress-Archive -Path "$addin/*" -DestinationPath "release-assets/revit-2027-mcp-addin-$version.zip"
 
-          # Servidor MCP
+          # Servidor MCP autocontenido: build + dependencias + Node portable (no requiere npm ni internet)
           Copy-Item -Recurse server/build pkg/server/build
           Copy-Item server/package.json, server/package-lock.json pkg/server/
+          Push-Location pkg/server
+          npm ci --omit=dev --no-audit --no-fund
+          Pop-Location
+          $nodeVer = "v22.12.0"
+          $nodeZip = "node-$nodeVer-win-x64.zip"
+          Invoke-WebRequest "https://nodejs.org/dist/$nodeVer/$nodeZip" -OutFile $nodeZip
+          Invoke-WebRequest "https://nodejs.org/dist/$nodeVer/SHASUMS256.txt" -OutFile SHASUMS256.txt
+          $expected = ((Get-Content SHASUMS256.txt | Where-Object { $_ -match [regex]::Escape($nodeZip) }) -split '\s+')[0]
+          $actual = (Get-FileHash $nodeZip -Algorithm SHA256).Hash.ToLower()
+          if ($expected -ne $actual) { throw "Checksum de Node no coincide" }
+          Expand-Archive $nodeZip node-tmp
+          New-Item -ItemType Directory -Force pkg/server/node | Out-Null
+          Copy-Item "node-tmp/node-$nodeVer-win-x64/node.exe", "node-tmp/node-$nodeVer-win-x64/LICENSE" pkg/server/node/
+          Copy-Item scripts/registrar_en_claude.ps1 pkg/
           Copy-Item LICENSE, NOTICE.md pkg/
           Compress-Archive -Path pkg/* -DestinationPath "release-assets/revit-2027-mcp-server-$version.zip"
-
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:

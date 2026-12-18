@@ -21,7 +21,6 @@ mismo proyecto instalado para Revit 2025/2026) que sigan en el 8080.
 ## Requisitos
 
 - Revit 2027
-- [Node.js](https://nodejs.org) 18 o superior
 - Un cliente MCP (Claude Code, Claude Desktop…)
 
 ## Instalación
@@ -40,34 +39,38 @@ mismo proyecto instalado para Revit 2025/2026) que sigan en el 8080.
 5. En la pestaña **mcp-servers-for-revit** pulsa el botón de conexión: debe decir
    `Open Server (port 8027)`. Hay que hacerlo cada vez que abras Revit.
 
-### 2. Servidor MCP
+### 2. Servidor MCP (local, sin instalar nada)
 
-1. Descarga `revit-2027-mcp-server-vX.Y.Z.zip` y descomprímelo, por ejemplo en `C:\Herramientas\revit-2027-mcp\`.
-2. Instala las dependencias una vez:
+El zip del servidor es **autocontenido**: trae sus dependencias y un Node.js portable, así que **no
+necesita `npm`, ni internet, ni tener Node instalado** (funciona también en redes corporativas que
+bloquean npm).
+
+1. Descarga `revit-2027-mcp-server-vX.Y.Z.zip` y descomprímelo en una carpeta fija, por ejemplo
+   `C:\Herramientas\revit-2027-mcp\` (no la muevas después: Claude guarda la ruta).
+2. Regístralo en tu cliente. Lo más fácil, desde esa carpeta:
    ```powershell
-   cd C:\Herramientas\revit-2027-mcp\server
-   npm install --omit=dev
+   .\registrar_en_claude.ps1              # muestra la configuración para Claude Desktop y Claude Code
+   .\registrar_en_claude.ps1 -Registrar   # además ejecuta "claude mcp add revit-2027 ..."
    ```
-3. Regístralo en tu cliente:
-
-   **Claude Code**
+   O a mano, **Claude Code**:
    ```powershell
-   claude mcp add revit-2027 -- node C:\Herramientas\revit-2027-mcp\server\build\index.js
+   claude mcp add revit-2027 -- C:\Herramientas\revit-2027-mcp\server\node\node.exe C:\Herramientas\revit-2027-mcp\server\build\index.js
    ```
-
-   **Claude Desktop** (`claude_desktop_config.json`)
+   **Claude Desktop** (`claude_desktop_config.json`):
    ```json
    {
      "mcpServers": {
        "revit-2027": {
-         "command": "node",
+         "command": "C:\\Herramientas\\revit-2027-mcp\\server\\node\\node.exe",
          "args": ["C:\\Herramientas\\revit-2027-mcp\\server\\build\\index.js"]
        }
      }
    }
    ```
-   Reinicia el cliente después de cambiar la configuración.
+3. Reinicia el cliente.
 
+> Alternativa si ya tienes Node.js 18+ y acceso a npm: compila desde el código (ver *Desarrollo*) y
+> ejecuta `node server\build\index.js`.
 ### Cambiar el puerto (opcional)
 
 Si el 8027 lo usa otro programa, define la variable de entorno `REVIT_MCP_PORT` (1024–65535) **antes de abrir
@@ -97,7 +100,7 @@ habitaciones, niveles, ejes…), cotas, etiquetas, colores, cuantificación y `s
 | `connect to revit client failed (port 8027)` | La conexión no está activada en Revit 2027. |
 | `Could not open the server on port …` | Otro programa ya usa ese puerto; cambia `REVIT_MCP_PORT`. |
 | No aparece la pestaña en Revit | El zip no se desbloqueó, o la carpeta no es `Addins\2027`. |
-| `npm install` falla por certificado | Una red corporativa intercepta HTTPS; pide a TI el certificado raíz y úsalo con `NODE_EXTRA_CA_CERTS`. No desactives la verificación. |
+| `npm install` falla por certificado (solo si compilas desde el código) | Una red corporativa intercepta HTTPS. Usa el zip del servidor autocontenido, o pide a TI el certificado raíz y úsalo con `NODE_EXTRA_CA_CERTS`. No desactives la verificación. |
 
 ## Desarrollo
 
