@@ -66,10 +66,13 @@ jobs:
           Copy-Item scripts/registrar_en_claude.ps1 pkg/
           Copy-Item LICENSE, NOTICE.md pkg/
           Compress-Archive -Path pkg/* -DestinationPath "release-assets/revit-2027-mcp-server-$version.zip"
+
+          # Sumas de control (las verifica scripts/instalar.ps1)
+          Get-ChildItem release-assets/*.zip | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content release-assets/SHA256SUMS.txt -Encoding ascii
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: release-assets/*.zip
+          files: release-assets/*
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

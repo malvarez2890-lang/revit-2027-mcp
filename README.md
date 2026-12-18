@@ -21,7 +21,22 @@ sin que se pisen entre sí.
 - Revit 2027
 - Un cliente MCP (Claude Code, Claude Desktop…)
 
-## Instalación
+## Instalación con Claude (la más fácil)
+
+Si usas **Claude Code** (o Claude Desktop con acceso a una terminal), cierra Revit 2027 y pégale esto:
+
+```text
+Instala el MCP de Revit 2027 en mi computador siguiendo las instrucciones de este archivo:
+https://raw.githubusercontent.com/malvarez2890-lang/revit-2027-mcp/main/INSTALAR_CON_CLAUDE.md
+Antes de ejecutar el instalador, léelo y cuéntame qué hace. Ya cerré Revit.
+```
+
+Claude descarga el instalador, te explica qué hace, lo ejecuta y te dice qué falta (abrir Revit y pulsar el botón de
+conexión). También puedes ejecutar el instalador tú mismo:
+[`scripts/instalar.ps1`](scripts/instalar.ps1) (con `-Probar` solo descarga y verifica, sin instalar).
+
+O sigue la instalación manual:
+## Instalación manual
 
 ### 1. Complemento de Revit
 
