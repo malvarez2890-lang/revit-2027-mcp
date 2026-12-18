@@ -2,7 +2,8 @@
 // Uso: node probar_conexion.js 2027      (o un puerto exacto: node probar_conexion.js 8027)
 const net = require("net");
 const arg = process.argv[2] || "2027";
-const port = Number(arg) >= 1024 ? Number(arg) : 8000 + (Number(arg) % 100);
+const n = Number(arg);
+const port = n >= 2000 && n <= 2099 ? 8000 + (n % 100) : n;
 const s = net.connect(port, "127.0.0.1");
 let buf = "";
 const t = setTimeout(() => { console.log(`Sin respuesta en el puerto ${port}.`); process.exit(1); }, 15000);
