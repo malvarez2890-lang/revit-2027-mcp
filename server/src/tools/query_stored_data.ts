@@ -26,6 +26,7 @@ export function registerQueryStoredDataTool(server: McpServer) {
       project_id: z.number().optional().describe("Project ID (required for 'project_by_id' and 'rooms_by_project_id')"),
       project_name: z.string().optional().describe("Project name (required for 'project_by_name' and 'rooms_by_project_name')")
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args: any) => {
       try {
         let result: any;

@@ -65,6 +65,7 @@ export function registerCreateStructuralFramingSystemTool(server: McpServer) {
           "Whether to create a 3D beam system. Set to true for sloped or non-planar systems."
         ),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = {
         levelName: args.levelName,

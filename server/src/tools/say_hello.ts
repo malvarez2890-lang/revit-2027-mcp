@@ -12,6 +12,7 @@ export function registerSayHelloTool(server: McpServer) {
         .optional()
         .describe("Optional custom message to display in the dialog. Defaults to 'Hello MCP!'"),
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = args;
       try {

@@ -12,6 +12,7 @@ export function registerGetSelectedElementsTool(server: McpServer) {
         .optional()
         .describe("Maximum number of elements to return"),
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = {
         limit: args.limit || 100,

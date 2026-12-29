@@ -22,6 +22,7 @@ export function registerGetAvailableFamilyTypesTool(server: McpServer) {
         .optional()
         .describe("Maximum number of family types to return"),
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = {
         categoryList: args.categoryList || [],

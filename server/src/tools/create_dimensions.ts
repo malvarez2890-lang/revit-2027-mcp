@@ -65,6 +65,7 @@ export function registerCreateDimensionsTool(server: McpServer) {
         )
         .describe("Array of dimensions to create"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = {
         dimensions: args.dimensions,

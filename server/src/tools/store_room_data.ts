@@ -23,6 +23,7 @@ export function registerStoreRoomDataTool(server: McpServer) {
       project_name: z.string().describe("The name of the Revit project this room belongs to"),
       rooms: z.array(RoomSchema).describe("Array of room data to store")
     },
+    { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     async (args: any) => {
       try {
         // Get or create project

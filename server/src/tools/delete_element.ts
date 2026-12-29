@@ -11,6 +11,7 @@ export function registerDeleteElementTool(server: McpServer) {
         .array(z.string())
         .describe("The IDs of the elements to delete"),
     },
+    { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = {
         elementIds: args.elementIds,

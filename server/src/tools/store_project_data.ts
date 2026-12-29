@@ -16,6 +16,7 @@ export function registerStoreProjectDataTool(server: McpServer) {
       author: z.string().optional().describe("Project author or creator"),
       metadata: z.record(z.string(), z.any()).optional().describe("Additional project metadata as key-value pairs")
     },
+    { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     async (args: any) => {
       try {
         const projectId = storeProject(args);

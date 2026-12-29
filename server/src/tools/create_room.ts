@@ -54,6 +54,7 @@ export function registerCreateRoomTool(server: McpServer) {
         )
         .describe("Array of rooms to create"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = args;
 

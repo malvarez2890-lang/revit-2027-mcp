@@ -49,6 +49,7 @@ export function registerCreateSurfaceBasedElementTool(server: McpServer) {
         )
         .describe("Array of surface-based elements to create"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = args;
       try {

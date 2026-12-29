@@ -19,6 +19,7 @@ export function registerSendCodeToRevitTool(server: McpServer) {
           "Optional execution parameters that will be passed to your code"
         ),
     },
+    { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     async (args, extra) => {
       const params = {
         code: args.code,

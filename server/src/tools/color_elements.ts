@@ -29,6 +29,7 @@ export function registerColorElementsTool(server: McpServer) {
             .optional()
             .describe("Optional array of custom RGB colors to use for specific parameter values"),
       },
+      { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       async (args, extra) => {
         const params = args;
         try {

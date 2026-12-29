@@ -70,6 +70,7 @@ export function registerCreateGridTool(server: McpServer) {
         .default(0)
         .describe("Starting position for first Y-axis grid in mm"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = {
         xCount: args.xCount,

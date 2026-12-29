@@ -21,6 +21,7 @@ export function registerTagAllRoomsTool(server: McpServer) {
         .optional()
         .describe("Optional array of specific room element IDs to tag. If not provided, all rooms in the current view will be tagged"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = args;
       try {
