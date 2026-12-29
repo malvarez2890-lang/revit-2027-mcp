@@ -29,6 +29,7 @@ export function registerOperateElementTool(server: McpServer) {
         })
         .describe("Parameters for operating on Revit elements with specific actions"),
     },
+    { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = args;
 

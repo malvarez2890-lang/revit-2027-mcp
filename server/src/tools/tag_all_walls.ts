@@ -17,6 +17,7 @@ export function registerTagAllWallsTool(server: McpServer) {
         .optional()
         .describe("The ID of the specific wall tag family type to use. If not provided, the default wall tag type will be used"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = args;
       try {

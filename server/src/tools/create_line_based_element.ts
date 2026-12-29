@@ -45,6 +45,7 @@ export function registerCreateLineBasedElementTool(server: McpServer) {
         )
         .describe("Array of line-based elements to create"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = args;
 

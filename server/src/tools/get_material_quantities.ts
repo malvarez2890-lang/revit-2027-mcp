@@ -17,6 +17,7 @@ export function registerGetMaterialQuantitiesTool(server: McpServer) {
         .default(false)
         .describe("Whether to only analyze currently selected elements. Defaults to false (analyze entire project)."),
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = {
         categoryFilters: args.categoryFilters ?? null,

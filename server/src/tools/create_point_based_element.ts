@@ -54,6 +54,7 @@ export function registerCreatePointBasedElementTool(server: McpServer) {
         )
         .describe("Array of point-based elements to create"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = args;
 

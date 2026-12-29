@@ -56,6 +56,7 @@ export function registerCreateLevelTool(server: McpServer) {
         )
         .describe("Array of levels to create"),
     },
+    { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async (args, extra) => {
       const params = {
         data: args.data,

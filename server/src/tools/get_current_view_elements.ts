@@ -28,6 +28,7 @@ export function registerGetCurrentViewElementsTool(server: McpServer) {
         .optional()
         .describe("Maximum number of elements to return"),
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = {
         modelCategoryList: args.modelCategoryList || [],

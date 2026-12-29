@@ -13,6 +13,7 @@ export function registerAnalyzeModelStatisticsTool(server: McpServer) {
         .default(true)
         .describe("Whether to include detailed breakdown by family and type within each category. Defaults to true."),
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = {
         includeDetailedTypes: args.includeDetailedTypes ?? true,

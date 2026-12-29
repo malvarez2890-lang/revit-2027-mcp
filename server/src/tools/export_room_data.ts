@@ -18,6 +18,7 @@ export function registerExportRoomDataTool(server: McpServer) {
         .default(false)
         .describe("Whether to include rooms that are not fully enclosed. Defaults to false."),
     },
+    { readOnlyHint: true, openWorldHint: false },
     async (args, extra) => {
       const params = {
         includeUnplacedRooms: args.includeUnplacedRooms ?? false,
